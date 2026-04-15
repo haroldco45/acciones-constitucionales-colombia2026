@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acciones Constitucionales Colombia — Vol. 7</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --dorado:   #CA8A04;
+  --dorado-v: #EAB308;
+  --dorado-s: #FEF08A;
+  --azul:     #1E3A5F;
+  --azul-v:   #2563EB;
+  --azul-s:   #BAE6FD;
+  --fondo:    #060810;
+  --fondo-m:  #0C1018;
+  --fondo-c:  #111827;
+  --fondo-t:  #1F2937;
+  --text:     #D1D5DB;
+  --gris:     #6B7280;
+  --verde:    #059669;
+  --rojo:     #DC2626;
+  --border:   rgba(202,138,4,.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--fondo);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(150deg, #04060F 0%, #0A0E1A 50%, #080C04 100%);
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid rgba(202,138,4,.25);
+}
+.hbg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 5% 60%, rgba(37,99,235,.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 95% 20%, rgba(202,138,4,.08) 0%, transparent 50%);
+}
+/* Columnas de fondo */
+.hcols {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  display: flex; justify-content: center; gap: 60px; opacity: .04;
+}
+.hcol { width: 3px; height: 100%; background: var(--dorado-v); }
+
+.header-inner {
+  position: relative; z-index: 2;
+  max-width: 940px; margin: 0 auto;
+  padding: 30px 20px 24px;
+}
+.vol-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.vol-badge {
+  background: rgba(202,138,4,.15); border: 1px solid rgba(202,138,4,.35);
+  border-radius: 6px; padding: 4px 12px;
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--dorado-v);
+}
+.art86 {
+  font-size: 11px; color: var(--gris);
+  border-left: 2px solid rgba(202,138,4,.3); padding-left: 10px;
+}
+header h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(28px, 5.5vw, 54px);
+  line-height: 1.05; color: #fff; margin-bottom: 8px;
+}
+header h1 em { font-style: italic; color: var(--dorado-v); }
+.header-desc { font-size: 13px; color: var(--gris); line-height: 1.6; max-width: 500px; margin-bottom: 16px; }
+.acciones-chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.achip {
+  display: flex; align-items: center; gap: 6px;
+  border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600;
+}
+.achip-t { background: rgba(202,138,4,.12); border: 1px solid rgba(202,138,4,.3); color: var(--dorado-v); }
+.achip-p { background: rgba(37,99,235,.12); border: 1px solid rgba(37,99,235,.3); color: #60A5FA; }
+.achip-a { background: rgba(5,150,105,.12); border: 1px solid rgba(5,150,105,.3); color: #34D399; }
+.reloj-bar {
+  background: rgba(0,0,0,.5); border-top: 1px solid rgba(255,255,255,.04);
+  padding: 9px 20px; display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--gris);
+  max-width: 940px; margin: 0 auto;
+}
+.rdot { width: 7px; height: 7px; border-radius: 50%;
+  background: var(--dorado-v); animation: blink 1.2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+/* ===== TABS ===== */
+.nav-wrap {
+  background: var(--fondo-m);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  position: sticky; top: 0; z-index: 100;
+}
+nav {
+  max-width: 940px; margin: 0 auto;
+  display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 10px;
+}
+nav::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; background: none; border: none;
+  color: var(--gris); font-family: 'Outfit', sans-serif;
+  font-size: 12.5px; font-weight: 600;
+  padding: 13px 16px; cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all .2s; white-space: nowrap;
+}
+.tab:hover { color: var(--dorado-v); }
+.tab.active { color: var(--dorado-v); border-bottom-color: var(--dorado-v); }
+
+/* ===== MAIN ===== */
+main { max-width: 940px; margin: 0 auto; padding: 24px 16px 70px; }
+
+/* ===== PANELS ===== */
+.panel { display: none; animation: rise .3s ease both; }
+.panel.active { display: block; }
+@keyframes rise { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--fondo-m);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 14px; padding: 20px 18px;
+  margin-bottom: 12px; transition: border-color .2s;
+}
+.card:hover { border-color: rgba(202,138,4,.2); }
+.card-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 18px; color: #fff;
+  margin-bottom: 10px; display: flex; align-items: center; gap: 10px;
+}
+.ibox {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: rgba(202,138,4,.1); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 17px; flex-shrink: 0;
+}
+.card p, .card li { font-size: 13.5px; line-height: 1.68; color: var(--gris); margin-bottom: 5px; }
+.card ul { padding-left: 18px; }
+.card strong { color: var(--text); }
+
+/* HIGHLIGHTS */
+.hl { border-radius: 9px; padding: 12px 15px; margin: 10px 0; font-size: 13px; line-height: 1.65; }
+.hl-d { background: rgba(202,138,4,.1);  border-left: 3px solid var(--dorado-v); color: #fff; }
+.hl-b { background: rgba(37,99,235,.1);  border-left: 3px solid var(--azul-v);   color: #fff; }
+.hl-v { background: rgba(5,150,105,.1);  border-left: 3px solid var(--verde);    color: #fff; }
+.hl-r { background: rgba(220,38,38,.1);  border-left: 3px solid var(--rojo);     color: #fff; }
+
+/* ACCION CARDS */
+.accion-card {
+  border-radius: 14px; padding: 20px 18px; margin-bottom: 14px;
+  border: 1px solid;
+}
+.ac-tutela  { background: rgba(202,138,4,.06); border-color: rgba(202,138,4,.25); }
+.ac-peticion{ background: rgba(37,99,235,.06); border-color: rgba(37,99,235,.25); }
+.ac-popular { background: rgba(5,150,105,.06); border-color: rgba(5,150,105,.25); }
+.ac-top {
+  font-size: 10px; font-weight: 800; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.ac-top.t { color: var(--dorado-v); }
+.ac-top.p { color: #60A5FA; }
+.ac-top.a { color: #34D399; }
+.ac-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 20px; color: #fff; margin-bottom: 10px;
+}
+.ac-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+@media(max-width:480px){ .ac-grid{grid-template-columns:1fr} }
+.ac-item { background: rgba(0,0,0,.25); border-radius: 8px; padding: 10px 12px; }
+.ac-item-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gris); margin-bottom: 4px; }
+.ac-item-val { font-size: 13px; color: #fff; font-weight: 600; }
+
+/* PLAZOS TABLA */
+.tabla { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+.tabla th {
+  background: rgba(202,138,4,.1); color: var(--dorado-s);
+  font-weight: 700; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+  padding: 9px 13px; text-align: left; border-bottom: 1px solid rgba(202,138,4,.2);
+}
+.tabla td { padding: 9px 13px; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--gris); }
+.tabla tr:hover td { background: rgba(202,138,4,.03); }
+.tabla strong { color: var(--text); }
+.tag { display: inline-block; border-radius: 5px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+.tag-d { background: rgba(202,138,4,.2); color: var(--dorado-v); }
+.tag-b { background: rgba(37,99,235,.2); color: #60A5FA; }
+.tag-v { background: rgba(5,150,105,.2); color: #34D399; }
+.tag-r { background: rgba(220,38,38,.2); color: #F87171; }
+
+/* GRID */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+@media(max-width:580px){ .grid2{grid-template-columns:1fr} .grid3{grid-template-columns:1fr 1fr} }
+@media(max-width:360px){ .grid3{grid-template-columns:1fr} }
+
+.stat-card {
+  background: var(--fondo-m); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px; padding: 16px 14px; text-align: center;
+}
+.snum { font-family: 'Instrument Serif', serif;
+  font-size: 36px; color: var(--dorado-v); line-height: 1; margin-bottom: 4px; }
+.slabel { font-size: 11.5px; color: var(--gris); font-weight: 500; line-height: 1.4; }
+
+/* PASOS */
+.paso {
+  display: flex; gap: 14px;
+  background: var(--fondo-m); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px; padding: 16px; margin-bottom: 10px;
+  transition: border-color .2s;
+}
+.paso:hover { border-color: rgba(202,138,4,.2); }
+.pnum {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--dorado); color: #fff;
+  font-weight: 800; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+}
+.pcont h3 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.pcont p  { font-size: 13px; color: var(--gris); line-height: 1.55; }
+
+/* GENERADOR */
+.gen-box {
+  background: var(--fondo-c); border: 1px solid rgba(202,138,4,.2);
+  border-radius: 12px; padding: 20px 18px; margin-bottom: 12px;
+}
+.gen-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 16px; color: #fff; margin-bottom: 14px;
+}
+.form-group { margin-bottom: 13px; }
+label { font-size: 11.5px; font-weight: 700; color: var(--gris);
+  display: block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: .4px; }
+input, select, textarea {
+  width: 100%; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1); border-radius: 8px;
+  color: #fff; font-family: 'Outfit', sans-serif;
+  font-size: 14px; padding: 10px 12px; outline: none; transition: border-color .2s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--dorado-v); }
+select option { background: var(--fondo-m); }
+textarea { resize: vertical; min-height: 80px; }
+.btn {
+  background: linear-gradient(135deg, var(--dorado), var(--dorado-v));
+  color: var(--fondo); border: none; border-radius: 8px;
+  font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 800;
+  padding: 12px 20px; cursor: pointer; width: 100%;
+  transition: opacity .2s, transform .1s;
+}
+.btn:hover { opacity: .9; }
+.btn:active { transform: scale(.98); }
+.doc-output {
+  display: none; margin-top: 16px;
+  background: rgba(0,0,0,.4); border: 1px solid rgba(202,138,4,.2);
+  border-radius: 10px; padding: 18px; font-size: 13px;
+  color: var(--text); line-height: 1.8; white-space: pre-wrap;
+  font-family: 'Outfit', sans-serif;
+}
+.copy-btn {
+  background: rgba(202,138,4,.15); border: 1px solid rgba(202,138,4,.3);
+  color: var(--dorado-v); border-radius: 7px; padding: 8px 16px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  margin-top: 10px; display: none;
+  font-family: 'Outfit', sans-serif;
+  transition: background .2s;
+}
+.copy-btn:hover { background: rgba(202,138,4,.25); }
+
+/* ACCORDION */
+.acc { margin-bottom: 8px; }
+.acc-head {
+  width: 100%; background: var(--fondo-m);
+  border: 1px solid rgba(255,255,255,.07); border-radius: 9px;
+  color: #fff; font-family: 'Outfit', sans-serif;
+  font-size: 13.5px; font-weight: 600;
+  text-align: left; padding: 13px 16px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: border-color .2s;
+}
+.acc-head:hover { border-color: rgba(202,138,4,.3); }
+.acc-head.open { border-color: var(--dorado-v); color: var(--dorado-s); }
+.arr { transition: transform .3s; font-size: 11px; color: var(--dorado-v); }
+.acc-head.open .arr { transform: rotate(180deg); }
+.acc-body {
+  display: none;
+  background: rgba(202,138,4,.04); border: 1px solid rgba(202,138,4,.15);
+  border-top: none; border-radius: 0 0 9px 9px;
+  padding: 14px 16px; font-size: 13px; color: var(--gris); line-height: 1.68;
+}
+.acc-body p { margin-bottom: 8px; }
+.acc-body ul { padding-left: 18px; }
+.acc-body li { margin-bottom: 4px; }
+.acc-body strong { color: var(--text); }
+
+/* DISCLAIMER */
+.disclaimer {
+  background: rgba(202,138,4,.05); border: 1px solid rgba(202,138,4,.15);
+  border-radius: 10px; padding: 12px 15px;
+  font-size: 12px; color: var(--gris); line-height: 1.6; margin-top: 18px;
+}
+.disclaimer strong { color: var(--dorado-v); }
+
+/* FOOTER */
+footer {
+  text-align: center; padding: 20px 16px 30px;
+  font-size: 11px; color: #1F2937;
+  border-top: 1px solid rgba(255,255,255,.04);
+  max-width: 940px; margin: 0 auto;
+}
+footer span { color: var(--dorado-v); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbg"></div>
+  <div class="hcols">
+    <div class="hcol"></div><div class="hcol"></div><div class="hcol"></div>
+    <div class="hcol"></div><div class="hcol"></div>
+  </div>
+  <div class="header-inner">
+    <div class="vol-row">
+      <div class="vol-badge">📚 Biblioteca Legal · Vol. 7</div>
+      <div class="art86">Art. 86, 23 y 88 — Constitución Política de Colombia 1991</div>
+    </div>
+    <h1>Acciones<br><em>Constitucionales</em></h1>
+    <p class="header-desc">Las herramientas más poderosas del ciudadano colombiano: <strong style="color:var(--text)">Tutela, Derecho de Petición y Acción Popular</strong>. Gratuitas, rápidas y sin necesidad de abogado.</p>
+    <div class="acciones-chips">
+      <div class="achip achip-t">⚖️ Tutela (Art. 86)</div>
+      <div class="achip achip-p">📋 Derecho de Petición (Art. 23)</div>
+      <div class="achip achip-a">🌿 Acción Popular (Art. 88)</div>
+    </div>
+  </div>
+  <div class="reloj-bar">
+    <div class="rdot"></div>
+    <span id="reloj-txt">Cargando…</span>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="nav-wrap">
+  <nav>
+    <button class="tab active" onclick="showTab('inicio',this)">🏠 Inicio</button>
+    <button class="tab" onclick="showTab('tutela',this)">⚖️ Tutela</button>
+    <button class="tab" onclick="showTab('peticion',this)">📋 Derecho de Petición</button>
+    <button class="tab" onclick="showTab('popular',this)">🌿 Acción Popular</button>
+    <button class="tab" onclick="showTab('generador',this)">✍️ Generador</button>
+    <button class="tab" onclick="showTab('faq',this)">❓ Preguntas</button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ======= INICIO ======= -->
+  <div class="panel active" id="panel-inicio">
+
+    <div class="grid3">
+      <div class="stat-card"><div class="snum">10</div><div class="slabel">Días para fallar una tutela (calendario)</div></div>
+      <div class="stat-card"><div class="snum">15</div><div class="slabel">Días hábiles para responder derecho de petición</div></div>
+      <div class="stat-card"><div class="snum">$0</div><div class="slabel">Costo de interponer cualquier acción constitucional</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">🏛️</div>El escudo del ciudadano colombiano</div>
+      <p>La Constitución de 1991 dotó a todos los colombianos de herramientas jurídicas poderosas para defender sus derechos sin necesidad de dinero, abogado ni trámites complejos. Son gratuitas, rápidas y están diseñadas para cualquier persona.</p>
+      <div class="hl hl-d">
+        ⚡ <strong>Las 3 acciones más usadas:</strong> La tutela protege derechos fundamentales individuales. El derecho de petición exige respuestas de entidades. La acción popular defiende derechos colectivos del ambiente, el espacio público y la moralidad administrativa.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">📊</div>Comparativo rápido de las 3 acciones</div>
+      <div style="overflow-x:auto;">
+        <table class="tabla">
+          <thead>
+            <tr><th>Característica</th><th><span class="tag tag-d">Tutela</span></th><th><span class="tag tag-b">Der. Petición</span></th><th><span class="tag tag-v">Acción Popular</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Base legal</td><td>Art. 86 C.P.</td><td>Art. 23 C.P. / Ley 1755/2015</td><td>Art. 88 C.P. / Ley 472/1998</td></tr>
+            <tr><td>¿Qué protege?</td><td>Derechos fundamentales</td><td>Derecho a obtener respuesta</td><td>Derechos colectivos</td></tr>
+            <tr><td>¿Quién puede usarla?</td><td>Cualquier persona</td><td>Cualquier persona</td><td>Cualquier persona</td></tr>
+            <tr><td>¿Requiere abogado?</td><td><strong>No</strong></td><td><strong>No</strong></td><td>Recomendado</td></tr>
+            <tr><td>Plazo de respuesta</td><td><strong>10 días</strong></td><td><strong>15 días hábiles</strong></td><td><strong>30 días</strong> (admisión)</td></tr>
+            <tr><td>Costo</td><td>Gratuita</td><td>Gratuita</td><td>Gratuita</td></tr>
+            <tr><td>¿Ante quién?</td><td>Cualquier juez</td><td>Entidad accionada</td><td>Juez Administrativo</td></tr>
+            <tr><td>Impugnación</td><td>3 días hábiles</td><td>Tutela o recurso</td><td>Apelación</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /inicio -->
+
+  <!-- ======= TUTELA ======= -->
+  <div class="panel" id="panel-tutela">
+
+    <div class="accion-card ac-tutela">
+      <div class="ac-top t">Art. 86 — Constitución Política · Decreto 2591 de 1991</div>
+      <div class="ac-title">⚖️ Acción de Tutela</div>
+      <p style="font-size:13.5px;color:#9CA3AF;margin-bottom:12px;">Mecanismo de protección inmediata de los derechos constitucionales fundamentales cuando son vulnerados o amenazados por una autoridad pública o, excepcionalmente, por un particular.</p>
+      <div class="ac-grid">
+        <div class="ac-item"><div class="ac-item-label">Plazo del juez</div><div class="ac-item-val">10 días calendario</div></div>
+        <div class="ac-item"><div class="ac-item-label">Impugnación</div><div class="ac-item-val">3 días hábiles</div></div>
+        <div class="ac-item"><div class="ac-item-label">Cumplimiento del fallo</div><div class="ac-item-val">48 horas</div></div>
+        <div class="ac-item"><div class="ac-item-label">Costo</div><div class="ac-item-val">Totalmente gratuita</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">✅</div>¿Cuándo PROCEDE la tutela?</div>
+      <ul>
+        <li>Cuando una <strong>autoridad pública</strong> (entidad estatal, alcaldía, hospital público, EPS, ICBF, etc.) vulnera o amenaza un derecho fundamental.</li>
+        <li>Cuando un <strong>particular</strong> presta un servicio público, tiene posición dominante sobre el peticionario, o el afectado está en situación de indefensión.</li>
+        <li>Cuando no existe otro mecanismo judicial eficaz para proteger el derecho, o como <strong>mecanismo transitorio</strong> para evitar un perjuicio irremediable.</li>
+      </ul>
+      <div class="hl hl-d">⚡ Los casos más frecuentes: negación de servicios médicos por EPS, vulneración al mínimo vital, discriminación, afectaciones al debido proceso, incumplimiento de sentencias judiciales, y vulneración del derecho de petición.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">🚫</div>¿Cuándo NO procede la tutela?</div>
+      <ul>
+        <li>Cuando existen otros medios judiciales <strong>igualmente eficaces</strong> para proteger el derecho (salvo perjuicio irremediable).</li>
+        <li>Cuando el daño ya se consumó y no puede revertirse, salvo que continúe la acción violatoria.</li>
+        <li>Cuando se trate de actos de carácter general, impersonal y abstracto (leyes, decretos generales).</li>
+        <li>Cuando haya pasado demasiado tiempo desde la vulneración sin justificación (<strong>falta de inmediatez</strong>).</li>
+        <li>Cuando ya existe otra tutela idéntica en curso por los mismos hechos (<strong>temeridad</strong>).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">📄</div>¿Qué debe contener una tutela?</div>
+      <p>La tutela es informal — no requiere formato especial ni lenguaje técnico. Debe incluir:</p>
+      <div class="grid2" style="margin-top:10px;">
+        <div class="hl hl-d">
+          <strong>Información básica:</strong><br>
+          • Nombre y cédula del accionante<br>
+          • Nombre de la entidad accionada<br>
+          • Datos de contacto y notificación
+        </div>
+        <div class="hl hl-b">
+          <strong>El caso:</strong><br>
+          • Descripción clara de los hechos (con fechas)<br>
+          • Derecho fundamental vulnerado<br>
+          • Qué le pides al juez que ordene
+        </div>
+      </div>
+      <div class="hl hl-v">
+        💡 <strong>Pruebas clave:</strong> Adjunta correos, cartas de negación, derechos de petición previos, historia clínica, capturas de pantalla, facturas, contratos — todo lo que documente la vulneración.
+      </div>
+      <div class="hl hl-r">
+        ⚠️ <strong>Declara bajo juramento</strong> que no has interpuesto otra tutela por los mismos hechos ante otro juez. La tutela temeraria puede tener consecuencias disciplinarias.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">📌</div>Proceso paso a paso</div>
+      <div class="paso"><div class="pnum">1</div><div class="pcont"><h3>Presentar ante cualquier juez</h3><p>Puede ser cualquier juez de la República, sin importar la especialidad ni el lugar. También en los tribunales o ante la Corte Suprema. Se puede presentar de forma física o electrónica en el portal de la Rama Judicial.</p></div></div>
+      <div class="paso"><div class="pnum">2</div><div class="pcont"><h3>Notificación a la entidad (1–3 días)</h3><p>El juez notifica a la entidad accionada para que rinda informe en 1 a 3 días hábiles.</p></div></div>
+      <div class="paso"><div class="pnum">3</div><div class="pcont"><h3>Fallo (máx. 10 días calendario)</h3><p>El juez tiene máximo 10 días calendario desde la presentación para fallar. Si concede la tutela, la entidad tiene <strong>48 horas</strong> para cumplir.</p></div></div>
+      <div class="paso"><div class="pnum">4</div><div class="pcont"><h3>Impugnar si es negada (3 días hábiles)</h3><p>Si el fallo es desfavorable, puedes impugnarlo dentro de los <strong>3 días hábiles</strong> siguientes. El tribunal superior tiene 20 días para resolver. El fallo de segunda instancia va a la Corte Constitucional para posible revisión.</p></div></div>
+      <div class="paso"><div class="pnum">5</div><div class="pcont"><h3>Incidente de desacato si no cumplen</h3><p>Si la entidad no cumple el fallo en 48 horas, puedes solicitar al juez un <strong>incidente de desacato</strong>. El juez puede sancionar con multa y arresto al funcionario responsable.</p></div></div>
+    </div>
+
+  </div><!-- /tutela -->
+
+  <!-- ======= DERECHO DE PETICIÓN ======= -->
+  <div class="panel" id="panel-peticion">
+
+    <div class="accion-card ac-peticion">
+      <div class="ac-top p">Art. 23 C.P. · Ley 1755 de 2015 (Ley Estatutaria)</div>
+      <div class="ac-title">📋 Derecho Fundamental de Petición</div>
+      <p style="font-size:13.5px;color:#9CA3AF;margin-bottom:12px;">Derecho de toda persona a presentar solicitudes respetuosas a las autoridades y a entidades privadas, y a obtener respuesta de fondo, oportuna y completa.</p>
+      <div class="ac-grid">
+        <div class="ac-item"><div class="ac-item-label">Petición general</div><div class="ac-item-val">15 días hábiles</div></div>
+        <div class="ac-item"><div class="ac-item-label">Solicitud de documentos</div><div class="ac-item-val">10 días hábiles</div></div>
+        <div class="ac-item"><div class="ac-item-label">Consulta a autoridad</div><div class="ac-item-val">30 días hábiles</div></div>
+        <div class="ac-item"><div class="ac-item-label">Si no responden → Tutela</div><div class="ac-item-val">Procedencia directa</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">📅</div>Plazos exactos según Ley 1755 de 2015</div>
+      <table class="tabla">
+        <thead><tr><th>Tipo de petición</th><th>Plazo de respuesta</th><th>¿Qué pasa si no responden?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Petición general</strong> (Art. 14)</td><td>15 días hábiles</td><td>Silencio administrativo negativo + tutela</td></tr>
+          <tr><td><strong>Documentos e información</strong></td><td>10 días hábiles</td><td>Se entiende aceptada → deben entregar en 3 días</td></tr>
+          <tr><td><strong>Consulta a autoridad</strong></td><td>30 días hábiles</td><td>Silencio + posible tutela</td></tr>
+          <tr><td><strong>Salud / seguridad personal</strong></td><td>3 a 8 días</td><td>Tutela inmediata por perjuicio irremediable</td></tr>
+          <tr><td><strong>Entre entidades públicas</strong></td><td>10 días</td><td>Sanción disciplinaria al funcionario</td></tr>
+          <tr><td><strong>Prórroga máxima</strong></td><td>Doble del plazo inicial</td><td>Deben avisar antes del vencimiento</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">🏢</div>¿Ante quién se puede presentar?</div>
+      <div class="grid2">
+        <div class="hl hl-b">
+          <strong>Autoridades públicas:</strong><br>
+          Alcaldías, gobernaciones, ministerios, hospitales públicos, universidades públicas, EPS, Colpensiones, Superintendencias, Fiscalía, DIAN, ICBF, Registraduría, etc.
+        </div>
+        <div class="hl hl-d">
+          <strong>Entidades privadas (casos especiales):</strong><br>
+          Cuando presten servicios públicos, cuando tengan posición dominante sobre el peticionario, o cuando el peticionario esté en situación de subordinación o indefensión.
+        </div>
+      </div>
+      <div class="hl hl-v">✅ Se puede presentar por escrito, verbalmente (con constancia), correo electrónico, portal web o cualquier medio idóneo de comunicación. No requiere formato especial.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">✅</div>¿Qué debe contener el derecho de petición?</div>
+      <ul>
+        <li>Nombre completo, identificación y datos de contacto del peticionario.</li>
+        <li>Nombre de la entidad o funcionario a quien va dirigido.</li>
+        <li>Objeto claro de la solicitud: qué pide exactamente.</li>
+        <li>Los hechos que motivan la solicitud (con fechas y detalles).</li>
+        <li>Documentos de soporte relevantes (adjuntos).</li>
+        <li>Dirección para recibir la respuesta (física o electrónica).</li>
+        <li>Firma del peticionario.</li>
+      </ul>
+      <div class="hl hl-r">
+        🚨 Si la entidad no responde en el plazo legal, puedes interponer <strong>tutela directamente</strong> por violación al derecho de petición. El juez puede ordenar la respuesta en <strong>48 horas</strong>.
+      </div>
+    </div>
+
+  </div><!-- /peticion -->
+
+  <!-- ======= ACCIÓN POPULAR ======= -->
+  <div class="panel" id="panel-popular">
+
+    <div class="accion-card ac-popular">
+      <div class="ac-top a">Art. 88 C.P. · Ley 472 de 1998</div>
+      <div class="ac-title">🌿 Acción Popular</div>
+      <p style="font-size:13.5px;color:#9CA3AF;margin-bottom:12px;">Mecanismo constitucional para la protección de los derechos e intereses colectivos de la comunidad. No protege derechos individuales, sino los derechos que pertenecen a todos.</p>
+      <div class="ac-grid">
+        <div class="ac-item"><div class="ac-item-label">Ante quién</div><div class="ac-item-val">Juez Administrativo</div></div>
+        <div class="ac-item"><div class="ac-item-label">Admisión</div><div class="ac-item-val">Dentro de 30 días</div></div>
+        <div class="ac-item"><div class="ac-item-label">¿Requiere abogado?</div><div class="ac-item-val">Recomendado</div></div>
+        <div class="ac-item"><div class="ac-item-label">Costo</div><div class="ac-item-val">Gratuita</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">🌍</div>¿Qué derechos protege la acción popular?</div>
+      <div class="grid2">
+        <ul>
+          <li>El goce del <strong>espacio público</strong> y sus bienes.</li>
+          <li>El <strong>medio ambiente sano</strong> y el equilibrio ecológico.</li>
+          <li>La <strong>moralidad administrativa</strong>.</li>
+          <li>La existencia del <strong>equilibrio ecológico</strong>.</li>
+          <li>El <strong>patrimonio cultural</strong> de la nación.</li>
+        </ul>
+        <ul>
+          <li>La <strong>seguridad y salubridad públicas</strong>.</li>
+          <li>El acceso a una <strong>infraestructura de servicios</strong> que garantice la salubridad pública.</li>
+          <li>Los derechos de los <strong>consumidores y usuarios</strong>.</li>
+          <li>La <strong>libre competencia económica</strong>.</li>
+          <li>La <strong>seguridad jurídica privada</strong> de los documentos básicos.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">💡</div>Ejemplos de cuándo usar la acción popular</div>
+      <ul>
+        <li>Una empresa contamina un río o afecta el aire de tu municipio.</li>
+        <li>Una alcaldía construye una obra que invade el espacio público.</li>
+        <li>Un funcionario público comete actos de corrupción que afectan a la comunidad.</li>
+        <li>Se deteriora un bien del patrimonio cultural o histórico de la región.</li>
+        <li>Hay amenaza grave a la salubridad pública por manejo inadecuado de residuos.</li>
+        <li>Una empresa abusa de posición dominante afectando a los consumidores en general.</li>
+      </ul>
+      <div class="hl hl-v">
+        💚 <strong>Diferencia clave con la tutela:</strong> La acción popular protege derechos de toda una comunidad, no de una persona específica. Cualquier ciudadano puede interponerla para defender a todos.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">📋</div>Otras acciones constitucionales importantes</div>
+      <table class="tabla">
+        <thead><tr><th>Acción</th><th>Art.</th><th>¿Para qué?</th><th>Plazo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Acción de Grupo</strong></td><td>Art. 88</td><td>Reparación de perjuicios sufridos por un grupo de personas (mín. 20 afectados)</td><td>Prescribe en 2 años</td></tr>
+          <tr><td><strong>Acción de Cumplimiento</strong></td><td>Art. 87</td><td>Exige que una autoridad cumpla una ley o acto administrativo que lleva incumpliendo</td><td>Sentencia: 20 días</td></tr>
+          <tr><td><strong>Habeas Corpus</strong></td><td>Art. 30</td><td>Libertad de quien es capturado ilegalmente o sin cumplir requisitos</td><td>36 horas</td></tr>
+          <tr><td><strong>Habeas Data</strong></td><td>Art. 15</td><td>Controlar, corregir o eliminar datos personales en centrales de información</td><td>10 días hábiles</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /popular -->
+
+  <!-- ======= GENERADOR ======= -->
+  <div class="panel" id="panel-generador">
+
+    <div class="gen-box">
+      <div class="gen-title">✍️ Generador de Documentos Constitucionales</div>
+      <p style="font-size:13px;color:var(--gris);margin-bottom:16px;">Completa los datos y genera un borrador listo para presentar. Revísalo y ajústalo antes de usar.</p>
+
+      <div class="form-group">
+        <label>Tipo de documento</label>
+        <select id="tipoDoc" onchange="updateDocForm()">
+          <option value="tutela">Acción de Tutela</option>
+          <option value="peticion">Derecho de Petición</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Tu nombre completo</label>
+        <input type="text" id="nombreAcc" placeholder="Ej: María Camila Torres González">
+      </div>
+
+      <div class="form-group">
+        <label>Tu número de cédula</label>
+        <input type="text" id="cedula" placeholder="Ej: 1.234.567.890">
+      </div>
+
+      <div class="form-group">
+        <label>Ciudad donde presentas</label>
+        <input type="text" id="ciudad" placeholder="Ej: Medellín">
+      </div>
+
+      <div class="form-group">
+        <label>Entidad o persona accionada / destinataria</label>
+        <input type="text" id="accionado" placeholder="Ej: EPS Sura / Alcaldía de Bogotá / Banco XYZ">
+      </div>
+
+      <div class="form-group" id="grupo-derecho" style="display:none;">
+        <label>Derecho fundamental vulnerado</label>
+        <select id="derechoVulnerado">
+          <option value="Derecho a la Salud (Art. 49 C.P.)">Derecho a la Salud (Art. 49)</option>
+          <option value="Derecho de Petición (Art. 23 C.P.)">Derecho de Petición (Art. 23)</option>
+          <option value="Derecho al Mínimo Vital">Derecho al Mínimo Vital</option>
+          <option value="Derecho al Debido Proceso (Art. 29 C.P.)">Derecho al Debido Proceso (Art. 29)</option>
+          <option value="Derecho a la Vida Digna (Art. 11 C.P.)">Derecho a la Vida Digna (Art. 11)</option>
+          <option value="Derecho a la Educación (Art. 67 C.P.)">Derecho a la Educación (Art. 67)</option>
+          <option value="Derecho a la Seguridad Social (Art. 48 C.P.)">Derecho a la Seguridad Social (Art. 48)</option>
+          <option value="Derecho a la Igualdad (Art. 13 C.P.)">Derecho a la Igualdad (Art. 13)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label id="label-hechos">Describe tu solicitud o los hechos del caso</label>
+        <textarea id="hechos" placeholder="Describe qué pasó, cuándo, qué te negaron o qué necesitas. Sé específico con fechas y detalles..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Tu correo electrónico para notificaciones</label>
+        <input type="email" id="correo" placeholder="tucorreo@email.com">
+      </div>
+
+      <button class="btn" onclick="generarDocumento()">Generar borrador</button>
+
+      <div class="doc-output" id="doc-output"></div>
+      <button class="copy-btn" id="copy-btn" onclick="copiarDoc()">📋 Copiar texto</button>
+
+      <div class="disclaimer" style="margin-top:14px;">
+        <strong>⚠️ Aviso:</strong> Este generador produce un borrador orientativo. Revisa, personaliza y ajusta el texto antes de presentarlo. Para casos complejos, consulta un abogado o la Defensoría del Pueblo (gratuita).
+      </div>
+    </div>
+
+  </div><!-- /generador -->
+
+  <!-- ======= FAQ ======= -->
+  <div class="panel" id="panel-faq">
+
+    <div class="card"><div class="card-title"><div class="ibox">❓</div>Preguntas frecuentes</div></div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿Puedo poner una tutela sin abogado? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p><strong>Sí, absolutamente.</strong> La tutela es una acción informal que puede presentar cualquier ciudadano sin necesidad de abogado, poder especial ni representación jurídica. Puedes escribirla a mano o en computador con lenguaje sencillo.</p>
+        <p>La ley solo exige que el escrito sea comprensible y contenga los elementos básicos: quién eres, contra quién va, qué pasó y qué le pides al juez. El generador de esta app te ayuda a crear el borrador.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿Cuántas tutelas puedo poner por el mismo caso? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p><strong>Solo una a la vez.</strong> Presentar múltiples tutelas simultáneas por los mismos hechos y derechos ante jueces diferentes se considera <strong>tutela temeraria</strong> y puede tener consecuencias disciplinarias.</p>
+        <p>Sin embargo, si la primera tutela fue negada en primera y segunda instancia, puedes presentar una nueva si los hechos han cambiado o si hay nuevos elementos. También puedes esperar la selección por parte de la Corte Constitucional para revisión.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">La entidad respondió mi petición pero la respuesta no fue de fondo. ¿Qué hago? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p>Una respuesta evasiva, incompleta o que no resuelve el fondo de la solicitud <strong>viola el derecho de petición</strong> de la misma manera que no responder. La Corte Constitucional ha reiterado que la respuesta debe ser:</p>
+        <ul>
+          <li>De <strong>fondo</strong>: resolver lo que se preguntó.</li>
+          <li><strong>Clara</strong>: comprensible para el peticionario.</li>
+          <li><strong>Precisa</strong>: sin ambigüedades.</li>
+          <li><strong>Congruente</strong>: que corresponda a lo solicitado.</li>
+        </ul>
+        <p>Si la respuesta no cumple estos requisitos, puedes interponer tutela por violación al derecho de petición, adjuntando la respuesta recibida como prueba de la insuficiencia.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿Qué es el incidente de desacato y cómo se solicita? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p>El incidente de desacato es el mecanismo para hacer cumplir una tutela que ya fue fallada a tu favor pero que la entidad no ha cumplido en el plazo de 48 horas.</p>
+        <p>Para solicitarlo: ve al mismo juzgado donde se falló la tutela y presenta un escrito indicando que el fallo no se ha cumplido, describiendo qué debía hacer la entidad y qué ha pasado. El juez puede:</p>
+        <ul>
+          <li>Citar al responsable a audiencia.</li>
+          <li>Imponerle <strong>multa</strong> hasta de 5 salarios mínimos diarios por día de incumplimiento.</li>
+          <li>Ordenar su <strong>arresto</strong> hasta por 6 meses.</li>
+        </ul>
+        <p>Si el juez de primera instancia no actúa, puedes quejarte ante el superior jerárquico del juez.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿Puedo poner tutela contra una EPS por negar un medicamento o cirugía? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p><strong>Sí, es uno de los usos más frecuentes de la tutela en Colombia.</strong> Más del 40% de todas las tutelas son contra EPS por servicios de salud. Procede cuando:</p>
+        <ul>
+          <li>Te niegan un medicamento incluido en el PBS (Plan de Beneficios en Salud).</li>
+          <li>Te niegan un medicamento NO-PBS prescrito por tu médico tratante como necesario.</li>
+          <li>Hay demoras injustificadas en cirugías, citas con especialistas o exámenes.</li>
+          <li>Niegan servicios de salud mental o tratamientos oncológicos.</li>
+        </ul>
+        <p>Tip importante: presenta primero un derecho de petición a la EPS solicitando el servicio. Si no responden o niegan, adjunta esa negación como prueba clave en la tutela.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿Dónde más puedo obtener ayuda gratuita para poner una tutela? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p>Estas entidades ofrecen asesoría y representación jurídica <strong>totalmente gratuita</strong>:</p>
+        <ul>
+          <li><strong>Defensoría del Pueblo:</strong> defensoria.gov.co — oficinas en todas las capitales y municipios principales.</li>
+          <li><strong>Personerías municipales:</strong> en el municipio donde vives.</li>
+          <li><strong>Consultorios jurídicos universitarios:</strong> en universidades con facultad de derecho.</li>
+          <li><strong>Casas de Justicia:</strong> del Ministerio de Justicia, en barrios populares de las principales ciudades.</li>
+          <li><strong>Rama Judicial en línea:</strong> ramajudicial.gov.co — puedes presentar tutelas electrónicamente.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>⚠️ Aviso legal:</strong> Esta app tiene propósito informativo. Se basa en el Art. 86, 23 y 88 de la C.P., el Decreto 2591 de 1991, la Ley 1755 de 2015 y la Ley 472 de 1998. No reemplaza asesoría jurídica profesional. Para casos complejos, acude a la Defensoría del Pueblo (gratuita).
+    </div>
+
+  </div><!-- /faq -->
+
+</main>
+
+<footer>
+  Desarrollada por <span>Vibras Positivas HM</span> — Derechos de Autor Reservados
+</footer>
+
+<script>
+// RELOJ COLOMBIA
+function updateClock() {
+  const col = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Bogota' }));
+  const dias  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  document.getElementById('reloj-txt').textContent =
+    `🇨🇴 ${dias[col.getDay()]} ${col.getDate()} ${meses[col.getMonth()]} ${col.getFullYear()} — ` +
+    `${String(col.getHours()).padStart(2,'0')}:${String(col.getMinutes()).padStart(2,'0')}:${String(col.getSeconds()).padStart(2,'0')}`;
+}
+updateClock(); setInterval(updateClock, 1000);
+
+// TABS
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ACCORDION
+function toggleAcc(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.acc-head').forEach(b => {
+    b.classList.remove('open');
+    b.nextElementSibling.style.display = 'none';
+  });
+  if (!isOpen) { btn.classList.add('open'); body.style.display = 'block'; }
+}
+
+// GENERADOR
+function updateDocForm() {
+  const tipo = document.getElementById('tipoDoc').value;
+  const grupoDer = document.getElementById('grupo-derecho');
+  const labelH   = document.getElementById('label-hechos');
+  if (tipo === 'tutela') {
+    grupoDer.style.display = 'block';
+    labelH.textContent = 'Descripción de los hechos y la vulneración';
+    document.getElementById('hechos').placeholder = 'Describe cronológicamente qué pasó, qué derecho te vulneraron, qué has hecho hasta ahora y qué pides que el juez ordene...';
+  } else {
+    grupoDer.style.display = 'none';
+    labelH.textContent = 'Objeto y motivo de la petición';
+    document.getElementById('hechos').placeholder = 'Describe con claridad qué está solicitando, cuál es el motivo de su petición y qué espera recibir como respuesta...';
+  }
+  document.getElementById('doc-output').style.display = 'none';
+  document.getElementById('copy-btn').style.display = 'none';
+}
+
+function getFechaCol() {
+  const col = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Bogota' }));
+  const dias  = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  return `${dias[col.getDay()]} ${col.getDate()} de ${meses[col.getMonth()]} de ${col.getFullYear()}`;
+}
+
+function generarDocumento() {
+  const tipo     = document.getElementById('tipoDoc').value;
+  const nombre   = document.getElementById('nombreAcc').value.trim();
+  const cedula   = document.getElementById('cedula').value.trim();
+  const ciudad   = document.getElementById('ciudad').value.trim();
+  const accionado= document.getElementById('accionado').value.trim();
+  const hechos   = document.getElementById('hechos').value.trim();
+  const correo   = document.getElementById('correo').value.trim();
+
+  if (!nombre || !cedula || !ciudad || !accionado || !hechos) {
+    alert('Por favor completa todos los campos obligatorios.'); return;
+  }
+
+  const fecha = getFechaCol();
+  let doc = '';
+
+  if (tipo === 'tutela') {
+    const derecho = document.getElementById('derechoVulnerado').value;
+    doc = `SEÑOR(A) JUEZ CIVIL MUNICIPAL (O CUALQUIER JUEZ DE LA REPÚBLICA)
+${ciudad.toUpperCase()}
+
+ACCIÓN DE TUTELA
+
+Referencia: Protección del ${derecho}
+
+Yo, ${nombre}, identificado(a) con cédula de ciudadanía N.° ${cedula}, actuando en nombre propio, respetuosamente me dirijo a su despacho para interponer ACCIÓN DE TUTELA contra ${accionado}, de conformidad con lo establecido en el artículo 86 de la Constitución Política de Colombia y el Decreto 2591 de 1991, con fundamento en los siguientes:
+
+I. HECHOS
+
+${hechos}
+
+II. DERECHOS VULNERADOS
+
+Con los hechos antes descritos, ${accionado} ha vulnerado mi derecho fundamental a:
+- ${derecho}
+
+III. PRETENSIONES
+
+Le solicito al despacho que:
+1. TUTELE mi derecho fundamental al ${derecho}.
+2. ORDENE a ${accionado} que, dentro de las 48 horas siguientes a la notificación de este fallo, cese la vulneración y restablezca de manera efectiva el derecho vulnerado.
+3. ORDENE las demás medidas que el despacho considere pertinentes para garantizar la efectividad del fallo.
+
+IV. FUNDAMENTOS DE DERECHO
+
+- Artículo 86 de la Constitución Política de Colombia.
+- Decreto Ley 2591 de 1991.
+- Jurisprudencia de la Corte Constitucional.
+
+V. DECLARACIÓN BAJO JURAMENTO
+
+Manifiesto bajo la gravedad del juramento que no he interpuesto otra acción de tutela que verse sobre los mismos hechos y derechos ante ningún otro juez o tribunal.
+
+VI. NOTIFICACIONES
+
+Recibiré notificaciones en: ${correo || `[dirección física en ${ciudad}]`}
+
+Presentada en ${ciudad}, el ${fecha}.
+
+Firma: ___________________________
+${nombre}
+C.C. N.° ${cedula}`;
+
+  } else {
+    doc = `${ciudad}, ${fecha}
+
+Señores
+${accionado.toUpperCase()}
+Ciudad
+
+Asunto: Derecho Fundamental de Petición
+
+Yo, ${nombre}, identificado(a) con cédula de ciudadanía N.° ${cedula}, en ejercicio del derecho fundamental de petición consagrado en el artículo 23 de la Constitución Política de Colombia y regulado por la Ley 1755 de 2015, me dirijo respetuosamente a ustedes para solicitarles:
+
+I. OBJETO DE LA PETICIÓN
+
+${hechos}
+
+II. FUNDAMENTO LEGAL
+
+Fundamento esta petición en el artículo 23 de la Constitución Política de Colombia y la Ley Estatutaria 1755 de 2015, que regula el derecho fundamental de petición.
+
+III. RESPUESTA ESPERADA
+
+Solicito que esta petición sea respondida de fondo, de manera clara, precisa y congruente, dentro de los quince (15) días hábiles siguientes a su recepción, de conformidad con el artículo 14 de la Ley 1755 de 2015.
+
+En caso de no recibir respuesta en el término legal, me reservo el derecho de interponer Acción de Tutela por violación al derecho fundamental de petición.
+
+IV. NOTIFICACIONES
+
+Recibiré notificaciones en: ${correo || `[dirección física en ${ciudad}]`}
+
+Atentamente,
+
+Firma: ___________________________
+${nombre}
+C.C. N.° ${cedula}`;
+  }
+
+  const out = document.getElementById('doc-output');
+  out.textContent = doc;
+  out.style.display = 'block';
+  document.getElementById('copy-btn').style.display = 'inline-block';
+  out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function copiarDoc() {
+  const texto = document.getElementById('doc-output').textContent;
+  navigator.clipboard.writeText(texto).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✅ ¡Copiado!';
+    setTimeout(() => { btn.textContent = '📋 Copiar texto'; }, 2500);
+  });
+}
+
+updateDocForm();
+</script>
+</body>
+</html>
